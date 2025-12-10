@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Mama</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ff9ecb,#ffd6e8,#fff4f8);
+    overflow-x: hidden;
+  }
+
+  /* Floating Hearts */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+  }
+  .heart:before,
+  .heart:after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+  }
+  .heart:before { top: -10px; left: 0; }
+  .heart:after { left: -10px; top: 0; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+  }
+
+  /* Heading */
+  h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin-top: 60px;
+    color: #d6007b;
+    text-shadow: 2px 2px #fff;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { text-shadow: 0 0 10px #ff80c6; }
+    100% { text-shadow: 0 0 25px #ff2fa3; }
+  }
+
+  /* Message Box */
+  .message-box {
+    width: 90%;
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-size: 1.2rem;
+    line-height: 1.7;
+    text-align: center;
+    animation: glowText 2s infinite alternate;
+  }
+
+  @keyframes glowText {
+    0% { text-shadow: 0 0 5px #ff80c6; }
+    100% { text-shadow: 0 0 15px #ff2fa3; }
+  }
+
+  /* Button */
+  .btn {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    background: #ff2fa3;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .btn:hover { background: #d6007b; transform: scale(1.1); }
+
+  #surprise {
+    text-align: center;
+    font-size: 2rem;
+    padding: 20px;
+    display: none;
+    color: #d6007b;
+  }
+
+  /* Slideshow */
+  #slideshow {
+    display:none;
+    text-align:center;
+    margin-top:30px;
+  }
+  #slideImg {
+    width:250px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.8s;
+  }
+  #slideImg:hover { transform: scale(1.1); }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    z-index: 9999;
+  }
+</style>
+</head>
+
+<body>
+
+<script>
+  // Floating hearts
+  for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(heart);
+  }
+</script>
+
+<h1>🎉 Happy Birthday Mama ❤️</h1>
+
+<div class="message-box">
+  Dear Mama, <br><br>
+  Aap meri zindagi ka sab se haseen hissa hain. Aap ki wajah se har din meherbaan lagta hai. 
+  Allah aap ko lambi zindagi, sehat, khushiyan aur har qadam par kamyabi de. 
+  Aaj ka din sirf aapke naam. ❤️🎂
+</div>
+
+<button class="btn" onclick="showSurprise()">Click for Surprise 🎁</button>
+
+<div id="surprise">🎉 Mama, You Are The Best! I Love You So Much! ❤️</div>
+
+<!-- Slideshow -->
+<div id="slideshow">
+  <img id="slideImg" src="mom.jpeg">
+</div>
+
+<!-- Fireworks -->
+<canvas id="fireworksCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+
+<script>
+let slides = ["mom.jpeg"]; 
+let index = 0;
+let started = false;
+
+// Heart Burst Function
+function heartBurst() {
+  for(let i=0;i<15;i++){
+    let h = document.createElement('div');
+    h.className='heart';
+    h.style.left = Math.random()*100+'vw';
+    h.style.top = '50vh';
+    h.style.width = '15px';
+    h.style.height = '15px';
+    h.style.background = ['#ff2fa3','#ff80c6','#ffb3d9'][Math.floor(Math.random()*3)];
+    document.body.appendChild(h);
+    setTimeout(()=> h.remove(),2000);
+  }
+}
+
+// Confetti Function
+function confettiShower(){
+  const colors = ['#ff2fa3','#ff80c6','#ffd6e8','#ff99cc'];
+  for(let i=0;i<50;i++){
+    let conf = document.createElement('div');
+    conf.className='confetti';
+    conf.style.background = colors[Math.floor(Math.random()*colors.length)];
+    conf.style.top='0px';
+    conf.style.left=Math.random()*100+'vw';
+    document.body.appendChild(conf);
+    let fall = setInterval(()=>{
+      conf.style.top = parseInt(conf.style.top)+5+'px';
+      if(parseInt(conf.style.top) > window.innerHeight){
+        conf.remove();
+        clearInterval(fall);
+      }
+    },20);
+  }
+}
+
+// Show Surprise
+function showSurprise() {
+  document.getElementById('surprise').style.display = 'block';
+  document.getElementById('slideshow').style.display = 'block';
+
+  if(!started){
+    started = true;
+    setInterval(()=>{
+      index = (index + 1) % slides.length;
+      document.getElementById('slideImg').src = slides[index];
+    }, 2000);
+
+    heartBurst();
+    confettiShower();
+  }
+}
+
+/* Fireworks Script */
+const canvas = document.getElementById('fireworksCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function random(min,max){return Math.random()*(max-min)+min;}
+
+class Firework{
+  constructor(){
+    this.x = random(0, canvas.width);
+    this.y = canvas.height;
+    this.targetY = random(80, 300);
+    this.color = `hsl(${random(0,360)},100%,60%)`;
+    this.speed = random(3,6);
+    this.particles = [];
+  }
+  update(){
+    this.y -= this.speed;
+    if(this.y <= this.targetY){ this.explode(); return true; }
+    return false;
+  }
+  explode(){
+    for(let i=0;i<30;i++){
+      this.particles.push(new Particle(this.x,this.y,this.color));
+    }
+  }
+}
+
+class Particle{
+  constructor(x,y,color){
+    this.x=x; this.y=y; this.color=color;
+    this.speedX=random(-3,3); this.speedY=random(-3,3);
+    this.life=100;
+  }
+  update(){ this.x+=this.speedX; this.y+=this.speedY; this.life--; }
+}
+
+let fireworks=[];
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(Math.random()<0.05) fireworks.push(new Firework());
+  fireworks.forEach((fw,i)=>{
+    if(fw.update()) fireworks.splice(i,1);
+    fw.particles.forEach((p,j)=>{
+      p.update();
+      ctx.fillStyle=p.color;
+      ctx.fillRect(p.x,p.y,2,2);
+      if(p.life<=0) fw.particles.splice(j,1);
+    });
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
